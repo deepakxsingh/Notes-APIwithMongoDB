@@ -44,4 +44,15 @@ findone => {} or null
 
 */
 
+app.delete("/notes/:id" , async (req,res)=>{
+    const id = req.params.id ;
+    await noteModel.findOneAndDelete({
+        _id : id
+    })
+    res.status(200).json({
+        message : "Note deleted successfully"
+    })
+})
+
+
 export default app;
