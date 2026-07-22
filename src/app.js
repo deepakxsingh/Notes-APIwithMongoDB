@@ -25,5 +25,23 @@ app.get("/notes", async (req ,res)=>{
     })
 })
 
+/*
+  ####### to fetch one data from the database and if not found then it will return null
+
+app.get("/notes", async (req ,res)=>{
+
+    const notes = await noteModel.findOne({
+        title : "test_title-2"
+    })
+    res.status(200).json({
+        message:"Note fetched successfully",
+        notes : notes
+    })
+})
+
+find => [{} , {}] or []
+findone => {} or null
+
+*/
 
 export default app;
