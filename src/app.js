@@ -54,5 +54,18 @@ app.delete("/notes/:id" , async (req,res)=>{
     })
 })
 
+app.patch("/notes/:id" , async (req ,res)=>{
+    const id = req.params.id ;
+
+    await noteModel.findOneAndUpdate({
+        _id : id
+    } , {
+        title : req.body.title,
+        description : req.body.description
+    })
+    res.status(200).json({
+        message : "Note updated successfully"
+    })
+})
 
 export default app;
